@@ -1,0 +1,455 @@
+# AIDA - Flutter UI Development Prompt (Phase 1)
+
+## Objective
+
+Build the **entire UI** for **AIDA**, an AI chatbot application using **pure Flutter (Dart)**.
+
+This phase is **UI only**.
+
+Do **NOT** implement:
+
+* AI APIs
+* Backend
+* Firebase
+* Authentication
+* Database
+* Network requests
+
+Use mock conversation data only.
+
+---
+
+# Framework
+
+Use only:
+
+* Flutter (latest stable)
+* Dart
+* Material 3
+* Custom widgets
+
+Do NOT use:
+
+* FlutterFlow
+* GetX
+* Provider
+* Riverpod
+* Bloc
+* Redux
+* Third-party UI libraries
+
+Use only Flutter SDK widgets unless absolutely necessary.
+
+Explicit exception: the google_fonts package (for Manrope). This is the ONLY allowed third-party dependency.
+
+---
+
+# Design Style
+
+Create a modern chatbot using:
+
+* Neo-Brutalist UI
+* Playful Minimalism
+* Card-based design
+* Flat colors
+* Physical paper-like appearance
+
+No glassmorphism.
+
+No neumorphism.
+
+No gradients.
+
+No blur.
+
+---
+
+# Application Layout
+
+Only one screen.
+
+```
+SafeArea
+ ├── Header
+ ├── Expanded Chat Messages
+ └── Chat Composer
+```
+
+The chat should occupy almost the entire screen.
+
+---
+
+# Header
+
+Height
+
+72px
+
+Contains
+
+• AIDA Logo (text-based placeholder, no image asset needed)
+
+• Title
+
+• Settings Icon
+
+White background
+
+4px black border
+
+20px radius
+
+Hard shadow
+
+---
+
+# Chat Messages
+
+Scrollable ListView.
+
+Mock messages.
+
+Assistant messages
+
+Left aligned
+
+Cream background
+
+Black text
+
+User messages
+
+Right aligned
+
+Red background
+
+White text
+
+Maximum width
+
+75%
+
+Rounded corners
+
+20px
+
+Padding
+
+18px
+
+Spacing between messages
+
+20px
+
+---
+
+# Chat Composer
+
+Sticky bottom.
+
+Contains
+
+Attachment icon
+
+Expandable TextField
+
+Microphone button
+
+Send button
+
+Maximum height
+
+6 lines
+
+Buttons are no-op on tap (UI only, mock behavior).
+
+---
+
+# Color Palette
+
+Background
+
+#EAF2FF
+
+White
+
+#FFFFFF
+
+Cream
+
+#FFF8EC
+
+Primary Red
+
+#FF4B4B
+
+Yellow
+
+#FFD84D
+
+Black
+
+#222222
+
+Success
+
+#6BD66B
+
+Used for the "online" dot next to the AIDA logo/title in the header.
+
+---
+
+# Neo-Brutalist Rules
+
+Every major component uses
+
+4px black border
+
+20px radius
+
+Hard shadow
+
+Example
+
+Offset
+
+(8,8)
+
+Blur
+
+0
+
+Flat colors only
+
+---
+
+# Typography
+
+Use
+
+Google Font
+
+Manrope
+
+Fallback
+
+Default Material font
+
+Hierarchy
+
+Heading
+
+32
+
+Bold
+
+Subheading
+
+20
+
+SemiBold
+
+Body
+
+16
+
+Medium
+
+Caption
+
+12
+
+Medium
+
+---
+
+# Animation
+
+Only subtle animations
+
+Allowed
+
+AnimatedContainer
+
+AnimatedOpacity
+
+AnimatedSwitcher
+
+Duration
+
+200ms
+
+No bounce
+
+No blur
+
+No floating cards
+
+---
+
+# Responsive
+
+Must support
+
+Android phone
+
+Android tablet
+
+iPhone
+
+iPad
+
+Landscape
+
+Portrait
+
+---
+
+# Widgets
+
+Create reusable widgets.
+
+HeaderWidget
+
+ChatBubble
+
+ChatComposer
+
+MessageInput
+
+SendButton
+
+AttachmentButton
+
+TypingIndicator
+
+LoadingBubble
+
+AvatarWidget
+
+Where each widget lives:
+
+AvatarWidget
+
+Renders next to assistant messages as a small AIDA logo bubble.
+
+LoadingBubble
+
+Shown by the typing indicator while a mock response is "pending".
+
+---
+
+# Folder Structure
+
+```
+lib/
+│
+├── main.dart
+├── app.dart
+│
+├── theme/
+│     colors.dart
+│     typography.dart
+│     app_theme.dart
+│
+├── models/
+│     message.dart
+│
+├── widgets/
+│     header.dart
+│     chat_bubble.dart
+│     composer.dart
+│     message_input.dart
+│     send_button.dart
+│     attachment_button.dart
+│     typing_indicator.dart
+│     loading_bubble.dart
+│     avatar_widget.dart
+│
+├── screens/
+│     chat_screen.dart
+│
+├── data/
+│     mock_messages.dart
+│
+└── utils/
+      constants.dart
+```
+
+---
+
+# Theme
+
+Create a reusable AppTheme.
+
+Define
+
+Colors
+
+Text styles
+
+Border radius
+
+Border width
+
+Shadow style
+
+Spacing constants
+
+Animation durations
+
+Spacing constants live in utils/constants.dart and are referenced by the theme.
+
+Use ThemeData throughout the application.
+
+---
+
+# Mock Conversation
+
+Generate realistic messages including
+
+Greeting
+
+Question
+
+Long AI response
+
+Bullet list
+
+Code snippet
+
+Markdown-style formatting
+
+No networking.
+
+No emojis anywhere: not in mock data, not in AI responses, not in UI text.
+
+Strip emojis and symbols before display and before TTS (see AiService.sanitize).
+
+---
+
+# Coding Standards
+
+Use StatelessWidget wherever possible.
+
+Use StatefulWidget only when required.
+
+Avoid large widget trees.
+
+Extract reusable widgets.
+
+Keep files under approximately 250 lines when practical.
+
+Use const constructors.
+
+Follow Flutter lint recommendations.
+
+Organize imports.
+
+Write clean, production-ready code.
+
+---
+
+# Expected Result
+
+The final UI should resemble a premium AI assistant application with a bold Neo-Brutalist identity, featuring thick borders, hard shadows, rounded geometry, vibrant flat colors, and a clean chat-first experience. The interface should feel lightweight, polished, responsive, and ready for future AI integration without requiring major UI refactoring.
