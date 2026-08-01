@@ -51,7 +51,7 @@ class _LoadingBubbleState extends State<LoadingBubble>
                   child: Container(
                     width: 10,
                     height: 10,
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       color: AppColors.black,
                       shape: BoxShape.circle,
                     ),

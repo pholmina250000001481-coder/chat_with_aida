@@ -7,6 +7,8 @@ import '../services/chat_storage.dart';
 import '../services/supabase_chat_storage.dart';
 import '../services/tts_service.dart';
 import '../theme/colors.dart';
+import '../theme/typography.dart';
+import '../utils/brutal_box.dart';
 import '../utils/constants.dart';
 import '../widgets/avatar_widget.dart';
 import '../widgets/chat_bubble.dart';
@@ -17,15 +19,23 @@ import '../widgets/typing_indicator.dart';
 
 /// Chat screen with persisted conversations and a history drawer.
 class ChatScreen extends StatefulWidget {
-  const ChatScreen({super.key, this.storage});
+  const ChatScreen({
+    super.key,
+    this.storage,
+    this.isDarkMode = false,
+    this.onToggleDarkMode,
+  });
 
   final ChatStorage? storage;
+  final bool isDarkMode;
+  final ValueChanged<bool>? onToggleDarkMode;
 
   @override
   State<ChatScreen> createState() => _ChatScreenState();
 }
 
 class _ChatScreenState extends State<ChatScreen> {
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   final ScrollController _scrollController = ScrollController();
   final List<Conversation> _conversations = <Conversation>[];
   Conversation _current = Conversation.createNew();
@@ -63,10 +73,22 @@ class _ChatScreenState extends State<ChatScreen> {
     await _persist();
   }
 
-  Future<void> _persist() => _storage.save(_conversations);
+  Future<void> _persist() async {
+    try {
+      await _storage.save(_conversations);
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not save chat. Check Supabase.')),
+      );
+    }
+  }
 
   void _startNewChat() {
-    Navigator.of(context).pop();
+    final ScaffoldState? scaffold = _scaffoldKey.currentState;
+    if (scaffold != null && scaffold.isDrawerOpen) {
+      scaffold.closeDrawer();
+    }
     setState(() {
       _current = Conversation.createNew();
       _conversations.add(_current);
@@ -75,9 +97,65 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   void _openConversation(Conversation conversation) {
-    Navigator.of(context).pop();
+    final ScaffoldState? scaffold = _scaffoldKey.currentState;
+    if (scaffold != null && scaffold.isDrawerOpen) {
+      scaffold.closeDrawer();
+    }
     setState(() => _current = conversation);
     WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToBottom());
+  }
+
+  void _openSettings() {
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: AppColors.white,
+      builder: (BuildContext sheetContext) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(AppConstants.spacingLg),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Text('Settings', style: AppTypography.subheading),
+                const SizedBox(height: AppConstants.spacingXl),
+                Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(AppConstants.radius * 0.5),
+                    onTap: () => widget.onToggleDarkMode?.call(!widget.isDarkMode),
+                    child: Ink(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppConstants.spacingLg,
+                        vertical: AppConstants.spacingMd,
+                      ),
+                      decoration: brutalDecoration(color: AppColors.white),
+                      child: Row(
+                        children: <Widget>[
+                          Icon(Icons.dark_mode_outlined,
+                              color: AppColors.black, size: 22),
+                          const SizedBox(width: AppConstants.spacingSm),
+                          Expanded(
+                            child: Text('Dark mode',
+                                style: AppTypography.body),
+                          ),
+                          Switch(
+                            value: widget.isDarkMode,
+                            activeThumbColor: AppColors.primaryRed,
+                            onChanged: (bool value) =>
+                                widget.onToggleDarkMode?.call(value),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
   }
 
   void _send(String text) {
@@ -158,6 +236,7 @@ class _ChatScreenState extends State<ChatScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      key: _scaffoldKey,
       backgroundColor: AppColors.background,
       drawer: ChatDrawer(
         conversations: _conversations,
@@ -172,8 +251,8 @@ class _ChatScreenState extends State<ChatScreen> {
             children: <Widget>[
               HeaderWidget(
                 onNewChat: _startNewChat,
-                onHistory: () => Scaffold.of(context).openDrawer(),
-                onSettingsTap: () {},
+                onHistory: () => _scaffoldKey.currentState?.openDrawer(),
+                onSettingsTap: _openSettings,
               ),
               const SizedBox(height: AppConstants.spacingXl),
               Expanded(

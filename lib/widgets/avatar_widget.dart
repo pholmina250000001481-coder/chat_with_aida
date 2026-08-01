@@ -18,7 +18,7 @@ class AvatarWidget extends StatelessWidget {
         color: AppColors.primaryRed,
         border: Border.all(color: AppColors.black, width: 2),
         borderRadius: BorderRadius.circular(size * 0.3),
-        boxShadow: const <BoxShadow>[
+        boxShadow: <BoxShadow>[
           BoxShadow(
             color: AppColors.black,
             offset: Offset(3, 3),

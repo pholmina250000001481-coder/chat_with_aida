@@ -43,8 +43,8 @@ class ChatDrawer extends StatelessWidget {
                   InkWell(
                     onTap: onNewChat,
                     borderRadius: BorderRadius.circular(AppConstants.spacingSm),
-                    child: const Padding(
-                      padding: EdgeInsets.all(AppConstants.spacingXs),
+                    child: Padding(
+                      padding: const EdgeInsets.all(AppConstants.spacingXs),
                       child: Icon(Icons.add_comment_outlined,
                           color: AppColors.black, size: 24),
                     ),
@@ -112,7 +112,7 @@ class _NewChatTile extends StatelessWidget {
           decoration: brutalDecoration(color: AppColors.primaryRed),
           child: Row(
             children: <Widget>[
-              const Icon(Icons.add, color: AppColors.white, size: 22),
+              Icon(Icons.add, color: AppColors.white, size: 22),
               const SizedBox(width: AppConstants.spacingSm),
               Text('New chat',
                   style: AppTypography.body.copyWith(color: AppColors.white)),
@@ -171,7 +171,7 @@ class _ConversationTile extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppConstants.spacingSm),
-              const Icon(Icons.chat_bubble_outline,
+              Icon(Icons.chat_bubble_outline,
                   color: AppColors.black, size: 18),
             ],
           ),

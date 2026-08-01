@@ -65,7 +65,7 @@ class ChatBubble extends StatelessWidget {
                 child: InkWell(
                   onTap: onReplay,
                   borderRadius: BorderRadius.circular(AppConstants.spacingXs),
-                  child: const Icon(
+                  child: Icon(
                     Icons.volume_up_outlined,
                     size: 18,
                     color: AppColors.black,
