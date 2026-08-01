@@ -1,6 +1,6 @@
-# aida
+# chat_with_aida
 
-A new Flutter project.
+Building AIDA, an AI chatbot using OpenRouter, an AI chatbot application built with Flutter (Dart).
 
 ## Getting Started
 
